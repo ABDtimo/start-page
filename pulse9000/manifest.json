@@ -2,6 +2,6 @@
   "title": "START",
   "url": "https://abdtimo.github.io/start-page/pulse9000/index.html",
   "description": "Start page PULSE9000 (Gent)",
-  "icon": "",
-  "enabled": true
+  "icon": "https://abdtimo.github.io/start-page/assets/icon.svg",
+  "extensionType": ["project"]
 }
