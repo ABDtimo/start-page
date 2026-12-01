@@ -33,5 +33,32 @@
   <!-- Render: change per project -->
   <img class="render" src="render.jpg" alt="Render of PULSE9000 in Gent">
 </main>
+
+<!-- Trimble Connect Workspace API: lets this page add the START item to the left menu -->
+<script src="https://components.connect.trimble.com/trimble-connect-workspace-api/index.js"></script>
+<script>
+  (async function () {
+    try {
+      var API = await TrimbleConnectWorkspace.connect(
+        window.parent,
+        function (event, args) {
+          // Fired when the user clicks the START menu item
+          if (event === "extension.command") {
+            API.ui.setActiveMenuItem("start_clicked");
+          }
+        },
+        30000
+      );
+      await API.ui.setMenu({
+        title: "START",
+        icon: "https://abdtimo.github.io/start-page/assets/icon.svg",
+        command: "start_clicked"
+      });
+    } catch (e) {
+      // Not running inside Trimble Connect (e.g. opened directly in the browser): ignore
+      console.log("Workspace API not available:", e);
+    }
+  })();
+</script>
 </body>
 </html>
