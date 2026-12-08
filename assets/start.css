@@ -1,0 +1,52 @@
+/* Shared styles for every START page (folder: assets/) */
+:root {
+  --ink: #201f1e;
+  --muted: #605e5c;
+  --line: #e1dfdd;
+  --red: #e30613;
+  --paper: #ffffff;
+  --panel: #faf9f8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+
+.page { max-width: 1280px; margin: 0 auto; padding: 28px 32px 40px; }
+
+/* Header: logo left, title underneath with red accent */
+.header { display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.logo { display: block; width: min(260px, 50%); height: auto; }
+.title { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 600;
+  letter-spacing: .04em; line-height: 1.15; padding-left: 14px;
+  border-left: 6px solid var(--red); text-align: left; }
+.title small { display: block; font-size: .5em; font-weight: 400;
+  letter-spacing: .08em; color: var(--muted); text-transform: uppercase;
+  margin-top: 4px; }
+
+/* Body: render (left, wide) + legend (right, narrow) */
+.content { display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px; margin-top: 24px; align-items: start; }
+.render { display: block; width: 100%; height: auto; max-height: 72vh;
+  object-fit: cover; object-position: center 68%; border-radius: 2px; }
+
+/* Legend card */
+.legend { background: var(--panel); border: 1px solid var(--line);
+  border-top: 4px solid var(--red); padding: 16px 18px 18px; }
+.legend h2 { margin: 0 0 12px; font-size: .8rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.legend ul { list-style: none; margin: 0; padding: 0; }
+.legend li { display: flex; align-items: center; gap: 12px; padding: 7px 0;
+  font-size: .92rem; line-height: 1.25; }
+.legend li + li { border-top: 1px solid var(--line); }
+.swatch { flex: 0 0 36px; height: 18px; border: 1px solid rgba(0,0,0,.25); }
+.swatch.triangle { height: 22px; border: 0; background: none !important;
+  display: flex; justify-content: center; }
+.swatch.triangle svg { height: 22px; width: auto; }
+
+/* Narrow panels (e.g. small Trimble Connect window): stack everything */
+@media (max-width: 860px) {
+  .page { padding: 20px 16px 32px; }
+  .header { flex-direction: column; align-items: flex-start; }
+  .content { grid-template-columns: 1fr; }
+}
