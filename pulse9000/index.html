@@ -1,40 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PULSE9000 (Gent)</title>
-<style>
-  :root {
-    --ink: #201f1e;
-    --red: #e30613;
-    --paper: #ffffff;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--paper); color: var(--ink);
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 48px; }
-  .logo { display: block; width: min(320px, 70%); height: auto; }
-  h1 { margin: 36px 0 20px; font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-    font-weight: 600; letter-spacing: .04em; padding-left: 14px;
-    border-left: 6px solid var(--red); line-height: 1.15; }
-  .render { display: block; width: 100%; height: auto; max-height: 70vh;
-    object-fit: cover; object-position: center 68%; }
-</style>
+<!-- Shared layout + legend styles (assets/) -->
+<link rel="stylesheet" href="../assets/start.css">
 </head>
 <body>
-<main>
-  <!-- Logo: shared by every project (stored once in /assets) -->
-  <img class="logo" src="../assets/logo.jpg" alt="Deblaere Algemene Bouw">
+<div class="page">
 
-  <!-- Title: change per project -->
-  <h1>PULSE9000 (Gent)</h1>
+  <header class="header">
+    <!-- Logo: shared by every project (assets/) -->
+    <img class="logo" src="../assets/logo.jpg" alt="Deblaere Algemene Bouw">
+    <!-- Title: change per project (name + location) -->
+    <h1 class="title">PULSE9000<small>Gent</small></h1>
+  </header>
 
-  <!-- Render: change per project -->
-  <img class="render" src="render.jpg" alt="Render of PULSE9000 in Gent">
-</main>
+  <div class="content">
+    <main>
+      <!-- Render: change per project (same folder as this file) -->
+      <img class="render" src="render.jpg" alt="Render van PULSE9000 in Gent">
+    </main>
 
-<!-- Trimble Connect Workspace API: lets this page add the START item to the left menu -->
+    <!-- Legend: filled in by ../assets/legend.js (shared by every project) -->
+    <aside class="legend" id="legend"></aside>
+  </div>
+
+</div>
+
+<script src="../assets/legend.js"></script>
+
+<!-- Trimble Connect Workspace API: adds the START item to the left menu -->
 <script src="https://components.connect.trimble.com/trimble-connect-workspace-api/index.js"></script>
 <script>
   (async function () {
